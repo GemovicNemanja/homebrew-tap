@@ -1,6 +1,6 @@
 cask "overcoil" do
-  version "0.10.2"
-  sha256 "3fc8861d4026fbe5482e888989b16d5b006110057ee5c02731454ecb8a3d232e"
+  version "0.10.3"
+  sha256 "ce67e53fc46b41b3b1f6b6e2e39752245f79e8c20943e4a60547c101192a1382"
 
   url "https://github.com/GemovicNemanja/overcoil/releases/download/v#{version}/Overcoil-#{version}.zip"
   name "Overcoil"
@@ -39,7 +39,8 @@ cask "overcoil" do
         args:       [
           "-c",
           "if [ -e \"$HOME/Applications/Overcoil.app\" ]; then " \
-          "echo \"Overcoil is still installed at $HOME/Applications/Overcoil.app, which uses this data; uninstall it first\" >&2; " \
+          "echo \"Overcoil is still installed at $HOME/Applications/Overcoil.app, " \
+          "which uses this data; uninstall it first\" >&2; " \
           "exit 1; fi; " \
           "for service in dev.overcoil.secret-slots dev.overcoil.policy-chain; do " \
           "while /usr/bin/security delete-generic-password -s \"$service\" >/dev/null 2>&1; do :; done; " \
