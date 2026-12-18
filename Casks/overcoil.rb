@@ -1,6 +1,6 @@
 cask "overcoil" do
-  version "0.10.1"
-  sha256 "aaf2a6cda6304cb678859086aec10317fd8708e3fa54f17a2d83a2af4a8b7aaf"
+  version "0.10.2"
+  sha256 "3fc8861d4026fbe5482e888989b16d5b006110057ee5c02731454ecb8a3d232e"
 
   url "https://github.com/GemovicNemanja/overcoil/releases/download/v#{version}/Overcoil-#{version}.zip"
   name "Overcoil"
@@ -18,18 +18,29 @@ cask "overcoil" do
 
   app "Overcoil.app"
 
+  # The app's own step leaves both background items alone when another copy, in
+  # ~/Applications, is the installed one, and only an app open from this copy is quit: a quit
+  # by bundle identifier would quit the other copy too.
   uninstall early_script: {
               executable: "#{appdir}/Overcoil.app/Contents/MacOS/Overcoil",
               args:       ["--unregister-background"],
             },
-            quit:         "dev.overcoil.app"
+            script:       {
+              executable:   "/usr/bin/pkill",
+              args:         ["-f", "^#{appdir}/Overcoil\\.app/Contents/MacOS/Overcoil( |$)"],
+              must_succeed: false,
+            }
 
   # The saved secrets and the signed policy chain go with the support folder: a keychain left
   # behind without it, or the folder without the keychain, starts the next install in lockdown.
+  # While another copy stays in ~/Applications, its runtime uses them, so nothing goes.
   zap script: {
         executable: "/bin/sh",
         args:       [
           "-c",
+          "if [ -e \"$HOME/Applications/Overcoil.app\" ]; then " \
+          "echo \"Overcoil is still installed at $HOME/Applications/Overcoil.app, which uses this data; uninstall it first\" >&2; " \
+          "exit 1; fi; " \
           "for service in dev.overcoil.secret-slots dev.overcoil.policy-chain; do " \
           "while /usr/bin/security delete-generic-password -s \"$service\" >/dev/null 2>&1; do :; done; " \
           "done",
