@@ -1,6 +1,6 @@
 cask "overcoil" do
-  version "0.11.7"
-  sha256 "5327d8c866393be937e931f54ed92d2527fe33da9aae02af511edbb42d0584e7"
+  version "0.11.8"
+  sha256 "fb335388c2493ed1f9b95250ab36d71eade57c688c43b9ef71fd98a95c8a8313"
 
   url "https://github.com/GemovicNemanja/overcoil/releases/download/v#{version}/Overcoil-#{version}.zip"
   name "Overcoil"
